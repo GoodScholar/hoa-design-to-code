@@ -158,5 +158,3 @@ design-to-code/
 ```
 
 真正的还原质量来自后面的截图校准和项目原生验证。
-
-原 `ky-design-to-html` 已升级并更名为 `design-to-code`。
