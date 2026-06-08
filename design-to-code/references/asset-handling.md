@@ -1,6 +1,6 @@
 # Asset Handling
 
-Use this reference when a design contains logos, illustrations, product screenshots, hero images, empty-state art, 3D visuals, or other non-UI artwork.
+Use this reference when a design contains logos, illustrations, product screenshots, hero images, empty-state art, 3D visuals, or other non-UI artwork in either standalone HTML/CSS or Web frontend framework output.
 
 ## Default Position
 
@@ -37,6 +37,20 @@ Quick test: remove the element. If the page still reads as the same interface, t
 4. Only use image generation or editing when explicitly requested.
 
 If the available reference image is too low-resolution for a clean crop, preserve the layout slot and report the asset quality gap instead of pretending the final result is production-ready.
+
+## Framework Project Asset Locations
+
+When generating code inside a Web frontend project, place new assets according to existing project conventions.
+
+Preferred defaults when the project does not show a stronger local pattern:
+
+- Next.js: use `public/` for assets referenced by URL; use imported assets only when the project already does that.
+- Vite React, Vite Vue, and Svelte apps: use `src/assets/` for imported assets or `public/` for direct URL assets, matching nearby files.
+- Nuxt: use `public/` for direct URL assets and `assets/` for processed imports.
+- Astro: use `public/` or `src/assets/`, matching nearby files.
+- Angular: use `src/assets/` unless the project has a different configured assets path.
+
+Do not create a new asset convention just for the recreated design. Do not move unrelated existing assets.
 
 ## Placement Rules
 
