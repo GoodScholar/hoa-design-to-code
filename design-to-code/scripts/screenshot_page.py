@@ -23,7 +23,7 @@ def to_target(value: str) -> str:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Capture a Chromium screenshot for design-to-HTML validation."
+        description="Capture a Chromium screenshot for design-to-code validation."
     )
     parser.add_argument("target", help="Local HTML file path, file:// URL, or http(s) URL")
     parser.add_argument("output", help="Screenshot output path, usually .png")
