@@ -1,6 +1,6 @@
 # Visual Error Taxonomy
 
-Use this reference after browser screenshot verification when the standalone HTML/CSS or framework-rendered result is functional but does not yet match the reference or feels lower quality.
+Use this reference after browser, emulator, device, golden, or project-native screenshot verification when the rendered result is functional but does not yet match the reference or feels lower quality.
 
 ## Compare By Region
 

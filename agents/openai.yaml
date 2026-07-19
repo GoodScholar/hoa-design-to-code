@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design to Code"
+  short_description: "设计稿转项目原生 UI 代码或独立预览"
+  default_prompt: "Use $design-to-code to recreate this UI design in the current project's native framework, or as a standalone preview when no target is available."

@@ -1,6 +1,6 @@
-# Frontend Output Patterns
+# UI Output Patterns
 
-Use this reference after framework detection and before writing project-integrated frontend code.
+Use this reference after project detection and before writing project-integrated UI code.
 
 ## Core Principle
 
@@ -12,7 +12,7 @@ Prefer, in order:
 2. Existing route/page convention when the design is a full screen.
 3. Existing component convention when the design is a reusable section.
 4. A demo or preview route when visual review is needed but the production destination is unclear.
-5. Standalone HTML/CSS when project integration is unsafe.
+5. A standalone preview when project integration is unsafe.
 
 Do not invent a new architecture, router, styling system, component library, or package manager.
 
@@ -153,6 +153,29 @@ Rules:
 - Follow standalone component vs NgModule conventions already present.
 - Do not mix Angular Material or other UI libraries unless the project already uses them and they fit the design.
 
+## Flutter
+
+- Follow the existing `lib/` feature, screen, widget, routing, theme, and state-management conventions.
+- Use Flutter asset declarations and existing design tokens.
+- Verify with `flutter analyze`, tests, golden tests, builds, or emulator/device screenshots when available.
+
+## React Native / Expo
+
+- Follow existing screen, navigation, safe-area, theme, platform-file, and native component conventions.
+- Preserve accessibility props and platform-specific behavior.
+- For tabs and modals, define selected state, open/close paths, system-back behavior, and real navigation versus local state. Use the project's modal semantics, including `onRequestClose` where applicable, and avoid applying safe-area insets twice.
+- Verify with project scripts and an available simulator/device or screenshot test.
+
+## Taro / uni-app / Mini Programs
+
+- Follow existing page registration, component syntax, style units, platform adapters, and manifest conventions.
+- Modify page registration only when the target path is explicit.
+- Use the project's native build and preview commands for verification.
+
+## Other UI Frameworks
+
+When the user names a framework not listed here, inspect its local source, manifest, navigation, styling, asset, accessibility, and verification conventions. The list is illustrative, not restrictive.
+
 ## Styling Strategy
 
 ### Tailwind
@@ -208,10 +231,10 @@ Do not move unrelated assets. Do not download or generate assets without approva
 
 For project-integrated output, prefer this order:
 
-1. Typecheck when available.
-2. Lint when available.
+1. Project-native analysis or typecheck when available.
+2. Lint or format validation when available.
 3. Unit/component tests when relevant and existing.
 4. Build when not too expensive.
-5. Dev server plus browser screenshot when practical.
+5. Dev server plus browser screenshot, or emulator/device/golden screenshot for non-browser targets, when practical.
 
 Report any skipped verification and the reason.

@@ -1,10 +1,10 @@
 # Framework Detection
 
-Use this reference before generating project-integrated frontend code.
+Use this reference before generating project-integrated UI code for Web, native, or cross-platform targets.
 
 ## Core Principle
 
-Do not identify a framework from one signal alone when writing into an existing project.
+Do not identify a framework from one signal alone when writing into an existing project. The frameworks below are detection examples, not an allowlist.
 
 Use a combination of:
 
@@ -22,12 +22,15 @@ If signals conflict, report the evidence and ask the user which app, package, or
 Start with low-cost local reads:
 
 - `package.json`
+- `pubspec.yaml`, `app.json`, `app.config.*`, `project.config.json`, platform manifests, and build files
 - lockfiles: `package-lock.json`, `npm-shrinkwrap.json`, `pnpm-lock.yaml`, `yarn.lock`, `bun.lockb`, `bun.lock`
 - framework configs
 - top-level app directories
 - nearby source files in the intended target area
 
 Do not install dependencies or run package manager commands just to detect a framework.
+
+Run `scripts/detect_project.py <workspace> --strict` when available. Exit code `3` and any `conflicts` entry require confirmation; an explicitly named user target may override an incomplete detector result. Use each app's `evidence` map when explaining why it was detected.
 
 ## Package Manager Signals
 
@@ -170,6 +173,52 @@ Output preference:
 
 Ask when the route/module target is unclear.
 
+## Flutter
+
+Strong signals:
+
+- `pubspec.yaml` declares the Flutter SDK.
+- `lib/main.dart`, `lib/`, `test/`, or Flutter platform folders are present.
+- Existing widgets, routes, themes, localization, state-management, and feature directories establish local conventions.
+
+Output preference:
+
+- Follow the existing screen/page, widget, routing, theme, and state-management structure.
+- Reuse project widgets and design tokens before creating local replacements.
+- Place assets according to `pubspec.yaml` and existing asset conventions.
+- Verify with existing `flutter analyze`, tests, golden tests, builds, emulator/device screenshots, or project scripts.
+
+## React Native And Expo
+
+Strong signals:
+
+- `react-native` or `expo` appears in `package.json`.
+- `app.json`, `app.config.*`, `metro.config.*`, `ios/`, or `android/` is present.
+- Existing screen, navigation, component, theme, and platform-specific file conventions are visible.
+
+Output preference:
+
+- Follow the existing navigation, safe-area, styling, theme, and platform file conventions.
+- Reuse existing native components and accessibility primitives.
+- Verify with project scripts and an available simulator/device or screenshot test.
+
+## Taro, uni-app, And Mini Programs
+
+Strong signals:
+
+- `@tarojs/taro`, `@dcloudio/uni-app`, framework configs, `project.config.json`, `pages.json`, or mini-program manifests are present.
+- Existing page registration, component, style-unit, and platform adapter conventions are visible.
+
+Output preference:
+
+- Follow the project's React/Vue syntax and target-platform component restrictions.
+- Update page registration only when the target path is explicit.
+- Use the existing build and preview commands; do not assume browser rendering is authoritative.
+
+## Other UI Frameworks
+
+An explicitly named target is valid even when it is not listed above. Inspect its manifests, source structure, nearby components, routing/navigation, styling, asset, accessibility, and verification conventions. Ask only when the target location or competing project signals remain ambiguous.
+
 ## Styling System Detection
 
 ### Tailwind CSS
@@ -241,7 +290,7 @@ Ask before writing when:
 - Next.js and Vite signals both exist at the same level.
 - Nuxt and plain Vue signals both exist at the same level.
 - Multiple styling systems are used and the target area is unclear.
-- The detected framework is cross-platform or non-Web.
+- Multiple platform targets exist and the intended target is unclear.
 
 Report conflicts like this:
 
@@ -254,8 +303,8 @@ Which target should receive the generated design implementation?
 
 ## Detection Failure
 
-If no safe Web frontend target is found:
+If no safe project-native UI target is found:
 
 1. State which signals were checked.
 2. Explain that project-integrated output is unsafe.
-3. Fall back to standalone HTML/CSS unless the user provides a target framework and output path.
+3. Use the explicitly named target framework when the user supplied one; otherwise fall back to a standalone preview or ask for the target.

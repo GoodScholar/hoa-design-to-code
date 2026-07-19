@@ -1,6 +1,6 @@
 # Asset Handling
 
-Use this reference when a design contains logos, illustrations, product screenshots, hero images, empty-state art, 3D visuals, or other non-UI artwork in either standalone HTML/CSS or Web frontend framework output.
+Use this reference when a design contains logos, illustrations, product screenshots, hero images, empty-state art, 3D visuals, or other non-UI artwork in standalone previews or project-native UI output.
 
 ## Default Position
 
@@ -40,7 +40,7 @@ If the available reference image is too low-resolution for a clean crop, preserv
 
 ## Framework Project Asset Locations
 
-When generating code inside a Web frontend project, place new assets according to existing project conventions.
+When generating code inside a UI project, place new assets according to existing project conventions.
 
 Preferred defaults when the project does not show a stronger local pattern:
 
@@ -49,6 +49,9 @@ Preferred defaults when the project does not show a stronger local pattern:
 - Nuxt: use `public/` for direct URL assets and `assets/` for processed imports.
 - Astro: use `public/` or `src/assets/`, matching nearby files.
 - Angular: use `src/assets/` unless the project has a different configured assets path.
+- Flutter: follow existing asset directories and declarations in `pubspec.yaml`.
+- React Native / Expo: follow existing imported asset directories and bundler conventions.
+- Taro, uni-app, and mini-programs: follow the target platform's existing static asset and package conventions.
 
 Do not create a new asset convention just for the recreated design. Do not move unrelated existing assets.
 

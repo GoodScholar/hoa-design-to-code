@@ -1,4 +1,0 @@
-interface:
-  display_name: "Design to Code"
-  short_description: "设计稿转 HTML/CSS 与 Web 前端框架代码"
-  default_prompt: "Use $design-to-code to recreate this UI design as HTML/CSS or framework code with asset separation, project detection, and screenshot validation."
